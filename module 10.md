@@ -1,272 +1,297 @@
-### EXP NO:16 C PROGRAM TO SEARCH A GIVEN ELEMENT IN THE GIVEN LINKED LIST.
+
+### EXP NO:21 C PROGRAM TO CREATE A FUNCTION TO FIND THE GREATEST NUMBER
 
 ### AIM:
 
-To write a C program to search a given element in the given linked list.
+To write a C program to create a function to find the greatest number
 
-### AlGORITHM:
+### ALGORITHM:
 
-1.	Define the structure for a node in a linked list.
+1.	Include the necessary header #include <stdio.h>.
 
-2.	Define the search function to find a specific character in the linked list.
+2.	Use a series of if and else if statements to compare the values and return the maximum among them.
 
-3.	Initialize the head of the linked list as needed.
+3.	Declare variables n1, n2, n3, n4, and greater to store user input and the result.
 
-4.	Call the search function and perform other linked list operations as needed.
+4.	Use scanf to take four integers as input.
 
- 
+5.	Call the max_of_four function with the input integers and store the result in the greater variable
+
 ### PROGRAM:
 
 ```
-
-struct Node {
-    float data;
-    struct Node* next;
-};
-
-struct Node* head = NULL;
-
-void search(float item) {
-    struct Node* temp = head;
-    int pos = 1;
-    while (temp != NULL) {
-        if (temp->data == item) {
-            printf("item %.2f found at location %d\n", item, pos);
-            return;
-        }
-        temp = temp->next;
-        pos++;
-    }
-    printf("Item not found\n");
+#include <stdio.h>
+int max_of_four(int a,int b,int c,int d)
+{
+    int max=a;
+    if(max>b)
+       max=b;
+    if(c>max)
+       max=c;
+    if(d>max)
+       max=d;
+    return max;
+}
+int main()
+{
+    int a,b,c,d;
+    scanf("%d %d %d %d",&a,&b,&c,&d);
+    printf("%d ",max_of_four(a,b,c,d));
+    return 0;
 }
 ```
 
 ### OUTPUT:
 
-<img width="637" height="317" alt="image" src="https://github.com/user-attachments/assets/0f79ed70-0724-494d-b865-7378d03db68e" />
-
+<img width="296" height="265" alt="image" src="https://github.com/user-attachments/assets/26d50a72-21f1-4d1a-9b7b-0978d61b45e2" />
 
 ### RESULT:
-Thus, the program to search a given element in the given linked list is verified successfully.
 
- 
-### EXP NO:17  PROGRAM TO INSERT A NODE IN A LINKED LIST.
+Thus, the program  that create a function to find the greatest number is verified successfully.
+
+
+### EXP NO:22 C PROGRAM TO PRINT THE MAXIMUM VALUES FOR THE AND, OR AND  XOR COMPARISONS
 
 ### AIM:
 
-To write a C program to insert a node in a linked list.
+To write a C program to print the maximum values for the AND, OR and XOR comparisons
 
 ### ALGORITHM:
 
-1.	Define the structure for a node in a linked list
+1.	Define a function calculate_the_max that takes two integers n and k as parameters.
 
-2.	Define the insert function to insert a new node with character data at the end of the linked list.
+2.	Declare variables a, o, and x to store the maximum values for AND, OR, and XOR operations, respectively.
 
-3.	Initialize the head of the linked list as needed.
+3.	Use nested loops to iterate through pairs of integers (i, j) from 1 to n.
 
-4.	Call the insert function and perform other linked list operations as needed.
+4.	Within the loops, check conditions for AND, OR, and XOR operations and update the corresponding maximum values (a, o, x).
+
+5.	Declare variables n and k to store user input.
+
+6.	Use scanf to take two integers as input.
+
+7.	Call the calculate_the_max function with input values.
  
 ### PROGRAM:
 
 ```
-
-struct Node{
-    float data; 
-    struct Node *next;
-}*head;
-void insert(float data)
-{
-    struct Node *ptr=(struct Node *)malloc(sizeof(struct Node));
-    ptr->data=data;
-    struct Node *p=head;
-    if(p==NULL)
-    {
-        head=ptr;
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+void calculate_the_maximum(int n, int k) {
+    int max_and = 0;
+    int max_or = 0;
+    int max_xor = 0;
+    for (int i = 1; i <= n; i++) {
+        for (int j = i + 1; j <= n; j++) {
+            int current_and = i & j;
+            if (current_and < k && current_and > max_and) {
+                max_and = current_and;
+            }
+            int current_or = i | j;
+            if (current_or < k && current_or > max_or) {
+                max_or = current_or;
+            }
+            int current_xor = i ^ j;
+            if (current_xor < k && current_xor > max_xor) {
+                max_xor = current_xor;
+            }
+        }
     }
-    else
+    printf("%d\n", max_and);
+    printf("%d\n", max_or);
+    printf("%d\n", max_xor);
+}
+int main() {
+    int n, k;
+    scanf("%d %d", &n, &k);
+    calculate_the_maximum(n, k);
+    return 0;
+}
+```
+
+### OUTPUT:
+
+<img width="233" height="247" alt="image" src="https://github.com/user-attachments/assets/96a290f8-5bc5-4b1c-a8b2-8bd7918e574a" />
+
+### RESULT:
+Thus, the program to print the maximum values for the AND, OR and XOR comparisons
+is verified successfully.
+
+
+### EXP NO:23 C PROGRAM TO WRITE THE LOGIC FOR THE REQUESTS
+
+### AIM:
+
+To write a C program to write the logic for the requests
+
+### ALGORITHM:
+
+1.	Declare variables noshel and noque to store the number of shelves and the number of queries, respectively.
+
+2.	Use scanf to take two integers as input for the number of shelves and queries.
+
+3.	Declare a 2D array shelarr to represent shelves and books, and an array nobookarr to store the number of books on each shelf.
+
+4.	Declare variables k and c to keep track of the book index and the total number of books.
+
+5.	Use a for loop to iterate over the queries.
+
+### PROGRAM:
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int n,q;
+    scanf("%d%d",&n,&q);
+    int *shelves[n];
+    int count[n];
+    for(int i=0;i<n;i++)
     {
-        while(p->next!=NULL)
+        shelves[i]=NULL;
+        count[i]=0;
+    }
+    while(q--)
+    {
+        int type,x,y;
+        scanf("%d",&type);
+        if(type==1)
         {
-            p=p->next;
+            scanf("%d%d",&x,&y);
+            shelves[x]=realloc(shelves[x],(count[x]+1)*sizeof(int));
+            shelves[x][count[x]]=y;
+            count[x]++;
         }
-        p->next=ptr;
-        ptr->next=NULL;
+        else if(type==2)
+        {
+            scanf("%d%d",&x,&y);
+            printf("%d\n",shelves[x][y]);
+        }
+        else if(type==3)
+        {
+            scanf("%d",&x);
+            printf("%d\n",count[x]);
+        }
     }
+    return 0;
+
 }
 ```
 
 ### OUTPUT:
 
-<img width="507" height="365" alt="image" src="https://github.com/user-attachments/assets/e1bb65b0-dca0-4589-9697-9f5d10852b19" />
+<img width="527" height="398" alt="image" src="https://github.com/user-attachments/assets/73b7b0e7-fd3e-414d-9407-40e1169f00f1" />
 
 ### RESULT:
 
-Thus, the program to insert a node in a linked list is verified successfully.
- 
+Thus, the program to write the logic for the requests is verified successfully.
 
-### EXP NO:18 C PROGRAM TO TRAVERSE A DOUBLY LINKED LIST
+
+### EXP NO:24 C PROGRAM PRINT THE SUM OF THE INTEGERS IN THE ARRAY.
 
 ### AIM:
 
-To write a C program to traverse a doubly linked list.
+To write a C program print the sum of the integers in the array.
 
 ### ALGORITHM:
 
-1.	Initialize a temporary pointer (temp) to the head of the list.
+1.	Declare a variable n to store the number of integers.
 
-2.	Use a while loop to traverse the list until the end (temp == NULL) is reached.
+2.	Use scanf to take an integer n as input.
 
-3.	Inside the loop, print the data of the current node.
+3.	Declare an array a of size n to store the integers.
 
-4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
- 
+4.	Declare a variable sum and initialize it to zero.
+
+5.	Use a for loop to iterate n times:
+
+6.	Use scanf to input each integer and add it to the sum.
+
+7.	Print the final sum using printf.
+
+
 ### PROGRAM:
 
 ```
-struct Node
+#include <stdio.h>
+#include <stdlib.h>
+int main()
 {
-    struct Node *prev;
-    struct Node *next;
-    char data;
-}*head;
-void display()
-{
-    struct Node *ptr;
-    ptr=head;
-    while(ptr!=NULL)
+    int n,i,sum=0;
+    scanf("%d",&n);
+    int *arr=malloc(n*sizeof(int));
+    for(i=0;i<n;i++)
     {
-        printf("%c\n",ptr->data);
-        ptr=ptr->next;
+        scanf("%d",&arr[i]);
     }
+    for(i=0;i<n;i++)
+    {
+        sum+=arr[i];
+    }
+    printf("%d ",sum);
+    free(arr);
+    return 0;
 }
 ```
 
 ### OUTPUT:
 
-<img width="283" height="318" alt="image" src="https://github.com/user-attachments/assets/e659fe54-0692-48f1-85ea-5789338c988b" />
+<img width="410" height="175" alt="image" src="https://github.com/user-attachments/assets/36c9fd32-4012-4972-b741-0f952157afa7" />
 
 ### RESULT:
 
-Thus, the program to traverse a doubly linked list is verified successfully. 
+Thus, the program prints the sum of the integers in the array is verified successfully.
 
 
-### EXP NO:19 C PROGRAM TO INSERT AN ELEMENT IN DOUBLY LINKED LIST
+### EXP NO 25: C PROGRAM TO COUNT THE NUMBER OF WORDS IN A  SENTENCE
 
 ### AIM:
 
-To write a C program to insert an element in doubly linked list
+To write a C program that counts the number of words in a given sentence.
 
 ### ALGORITHM:
 
-1.	Create a new node (newNode) and allocate memory for it.
+1.	Input the sentence: Take a sentence from the user.
 
-2.	Set the data of the new node to the provided value.
+2.	Initialize a counter variable: This will keep track of the number of words.
 
-3.	If the list is empty, set the new node as the head.
+3.	Process each character of the sentence:
+o	Iterate through the sentence, checking each character.
+o	If a character is not a space, it may belong to a word. If it's the first non-space character after a space or at the start, increment the word count.
 
-4.	If the list is not empty, traverse the list to find the last node.
+4.	Handle spaces and punctuation: Skip over spaces, punctuation marks, and consider each word as a sequence of characters separated by spaces.
 
-5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
- 
+5.	Display the result: After processing the sentence, output the total word count.
+
+
 ### PROGRAM:
 
 ```
-struct Node
+#include<stdio.h>
+#include<string.h>
+int main()
 {
-    struct Node *prev;
-    struct Node *next;
-    float data;
-}*head;
-
-void insert(float data)
-{
- struct Node *ptr= (struct Node *)malloc(sizeof(struct Node));
- ptr->data=data;
- struct Node *p=head;
- if(p==NULL){
-     head=ptr;
- }
- else{
-     while(p->next!=NULL){
-         p=p->next;
+     char str[100];
+     fgets(str,sizeof(str),stdin);
+     int len=sizeof(str);
+     int count=1;
+     for(int i=0;i<len-1;i++){
+     if(str[i]==' ')
+     count++;                         
      }
-     p->next=ptr;
-     ptr->prev=p;
-     ptr->next=NULL;
- }
+printf("Total number of words in the string is :%d",count);
+return 0;
 }
 ```
 
 ### OUTPUT:
 
-<img width="500" height="342" alt="image" src="https://github.com/user-attachments/assets/a3ada9f5-4bc2-4e29-b178-bb4f3757d06f" />
-
-### RESULT:
-Thus, the program to insert an element in doubly linked list is verified successfully.
-
-
-### EXP NO:20 C FUNCTION TO DELETE A GIVEN ELEMENT IN THE GIVEN LINKED LIST
-
-### AIM:
-
-To write a C function that deletes a given element from a linked list.
-
-### ALGORITHM:
-
-1.	Check if the Linked List is Empty:
-o	If the head of the linked list is NULL, print a message indicating the list is empty and exit the function.
-
-2.	Traverse the Linked List:
-o	Start from the head node and iterate through the list to find the node that contains the given element (data).
-
-3.	Handle Deletion of the First Node:
-o	If the element to be deleted is found in the head node:
-	Update the head of the linked list to point to the next node (i.e., head = head->next).
-	Free the memory allocated to the node to be deleted.
-	Exit the function.
-
-4.	Traverse and Delete from the Middle or End:
-o	If the element is not in the head node, continue traversing the list by checking each node’s next pointer.
-o	When the node with the element is found, update the previous node’s next pointer to point to the next node of the node to be deleted (prev->next = current->next).
-o	Free the memory allocated to the node to be deleted.
-
-5.	Handle the Case when the Element is Not Found:
-o	If the element is not found in any node, print a message indicating the element is not present in the list.
-
-6.	End the Function.
-
-
-### PROGRAM:
-
-```
-struct Node{
-    float data; 
-    struct Node *next;
-}*head;
-void delete()
-{
-struct Node *ptr;
-ptr=head;
-if(ptr==NULL){
-printf("List is empty\n");
-} else{
-    ptr=head;
-    head=ptr->next;
-    free(ptr);
-    printf("Node deleted from the begining ...\n");
-}   
-    
-}
-```
-
-### OUTPUT:
-
-<img width="1002" height="475" alt="image" src="https://github.com/user-attachments/assets/f49f2fd8-008f-4347-bc02-bc62a198bbce" />
+<img width="557" height="208" alt="image" src="https://github.com/user-attachments/assets/2a9e265f-5eaf-4d6d-839c-5386d86ba426" />
 
 ### RESULT:
 
-Thus, the function that deletes a given element from a linked list is verified successfully.
-
-
-
-
+Thus, the program that counts the number of words in a given sentence is verified 
+successfully.
